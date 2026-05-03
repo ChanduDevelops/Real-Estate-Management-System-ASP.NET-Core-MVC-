@@ -1,0 +1,130 @@
+@model IEnumerable<CapstoneEONHousing.Models.Cart>
+@{
+    ViewBag.Title = "View Cart";
+}
+
+<head>
+    <style>
+        .cart-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: grey;
+        }
+
+        .cart-table {
+            width: 100%;
+            background-color: #fff;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-table table,
+        .cart-table td,
+        .cart-table th,
+        .cart-table tr {
+            border: none;
+        }
+
+        .cart-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .cart-table tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .cart-table th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cart-table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .cart-table th:last-child {
+            border-top-right-radius: 10px;
+            text-align: center;
+        }
+
+        .btn {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-info:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+<h2 class="cart-title">My Cart</h2>
+
+@if (!Model.Any())
+{
+    <p class="alert alert-info">No properties in your cart.</p>
+}
+else
+{
+    <table class="table table-bordered cart-table">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Owner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cartItem in Model)
+            {
+                <tr>
+                    <td>@cartItem.Property.PropertyName</td>
+                    <td>@cartItem.Property.PropertyType</td>
+                    <td>@cartItem.Property.PriceRange</td>
+                    <td>@cartItem.Property.Seller.FirstName @cartItem.Property.Seller.LastName</td>
+                    <td>
+                        <a asp-action="ViewPropertyDetails"
+                           asp-controller="Buyer"
+                           asp-route-propertyId="@cartItem.Property.PropertyId"
+                           class="btn btn-info text-white">View</a>
+                        <form asp-action="RemoveFromCart"
+                              method="post"
+                              class="d-inline">
+                            <input type="hidden"
+                                   name="cartId"
+                                   value="@cartItem.CartId" />
+                            <button type="submit"
+                                    class="btn btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<!-- Display Success/Error Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}

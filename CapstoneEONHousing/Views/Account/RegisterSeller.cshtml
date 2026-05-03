@@ -1,0 +1,232 @@
+@model CapstoneEONHousing.Models.Seller
+@{
+    ViewBag.Title = "Register Seller";
+}
+
+<head>
+    <style>
+        body {
+            position: relative;
+            min-height: 100dvh;
+            background: url('/Images/BgImages/bg_account.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            margin: 20px 30px;
+            padding: 20px 30px;
+            width: 40%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translate(-50%, -5%);
+        }
+
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .p-4 {
+            padding: 1.5rem;
+        }
+
+        .border {
+            border: 1px solid #ddd;
+        }
+
+        .rounded {
+            border-radius: 8px;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .shadow-lg {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            width: 60%;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+
+<body>
+
+    <form asp-action="RegisterSeller"
+          method="post">
+        <input type="hidden"
+               asp-for="UserName" />
+
+        <h2>Seller Registration</h2>
+
+        <div class="form-group">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName"
+                   placeholder="Enter FirstName"
+                   class="form-control"
+                   required pattern="[a-zA-Z]+"  />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName"
+                   placeholder="Enter LastName"
+                   class="form-control"
+                   pattern="[a-zA-z]+"
+                   required
+             
+                   />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="EmailId"></label>
+            <input asp-for="EmailId"
+                   placeholder="example@mail.com"
+                   type="email"
+                   class="form-control"
+                   required
+                   
+                   />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DateOfBirth"></label>
+            <input asp-for="DateOfBirth"
+                   type="date"
+                   class="form-control"
+                   value="2000-01-01"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PhoneNo"></label>
+            <input asp-for="PhoneNo"
+                   placeholder="Enter PhoneNumber"
+                   class="form-control"
+                   type="number"
+                   maxlength="10"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address"></label>
+            <input asp-for="Address"
+                   placeholder="Enter Address"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label>State</label>
+            <select asp-for="StateId"
+                    class="form-control"
+                    id="stateDropdown"
+                    required>
+                <option value="">-- Select State --</option>
+                @foreach (var state in ViewBag.States)
+                {
+                    <option value="@state.StateId">@state.StateName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>City</label>
+            <select asp-for="CityId"
+                    class="form-control"
+                    id="cityDropdown"
+                    required>
+                <option value="">-- Select City -- </option>
+            </select>
+
+            <div class="form-group m-2 text-center">
+                <button type="submit"
+                        class="btn btn-primary">
+                    Register Seller
+                </button>
+            </div>
+            <div class=form-group text-center">Alerady have an account? <a asp-action="Login">Login</a>  </div>
+        </div>
+    </form>
+</body>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#stateDropdown").change(function () {
+            var stateId = $(this).val();
+            $("#cityDropdown").empty().append('<option value="">Loading...</option>');
+
+            if (stateId) {
+                $.ajax({
+                    url: '/Account/GetCitiesByState',
+                    type: 'GET',
+                    data: { stateId: stateId },
+                    dataType: 'json',
+                    success: function (data) {
+                        $("#cityDropdown").empty().append('<option value="">-- Select City --</option>');
+                        $.each(data, function (index, city) {
+                            $("#cityDropdown").append('<option value="' + city.cityId + '">' + city.cityName + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert("Failed to load cities. Please try again.");
+                        $("#cityDropdown").empty().append('<option value="">Select City</option>');
+                    }
+                });
+            } else {
+                $("#cityDropdown").empty().append('<option value="">Select City</option>');
+            }
+        });
+    });
+</script>

@@ -1,0 +1,72 @@
+@model IEnumerable<CapstoneEONHousing.Models.City>
+@{
+    ViewBag.Title = "Cities List";
+}
+
+<style>
+    .table {
+        margin-top: 20px;
+    }
+
+    .table th {
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+    }
+
+    .table th:first-child {
+        border-top-left-radius: 10px;
+    }
+
+    .table th:last-child {
+        border-top-right-radius: 10px;
+    }
+
+    .table td {
+        width: 50%;
+    }
+
+    .table td:nth-child(1),
+    .table td:nth-child(2) {
+        width: 35%;
+    }
+
+    .table tr .actions {
+        min-width: 300px;
+    }
+</style>
+
+<title>@ViewBag.Title</title>
+
+<h2>Cities List</h2>
+<a asp-action="Add"
+   class="btn btn-primary">Add City</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>City ID</th>
+            <th>City Name</th>
+            <th>State</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var city in Model)
+        {
+            <tr>
+                <td>@city.CityId</td>
+                <td>@city.CityName</td>
+                <td>@city.State.StateName</td>
+                <td class="d-flex gap-3 actions">
+                    <a asp-action="Edit"
+                       asp-route-id="@city.CityId"
+                       class="btn btn-warning">Edit</a>
+                    <a asp-action="Delete"
+                       asp-route-id="@city.CityId"
+                       class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

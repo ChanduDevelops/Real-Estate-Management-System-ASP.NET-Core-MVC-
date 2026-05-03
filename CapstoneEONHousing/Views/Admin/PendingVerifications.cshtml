@@ -1,0 +1,109 @@
+@model IEnumerable<CapstoneEONHousing.Models.Property>
+@{
+    ViewBag.Title = "Pending Verifications";
+}
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            color: white;
+            background-color: #007bff;
+            font-weight: bold;
+        }
+
+        .table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .table th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        .table tr {
+            font-size: 1.1rem;
+        }
+
+        .table td {
+            color: #333;
+        }
+
+        .table td form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        .table td button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .table td button:hover {
+            background-color: #218838;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+<h2>Pending Property Verifications</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Property Name</th>
+            <th>Seller Name</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model)
+        {
+            <tr>
+                <td>@property.PropertyName</td>
+                <td>@property.Seller.FirstName @property.Seller.LastName</td>
+                <td>@property.Address</td>
+                <td>
+                    <form asp-action="VerifyProperty"
+                          method="post">
+                        <input type="hidden"
+                               name="propertyId"
+                               value="@property.PropertyId" />
+                        <button type="submit"
+                                class="btn btn-success">Verify</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

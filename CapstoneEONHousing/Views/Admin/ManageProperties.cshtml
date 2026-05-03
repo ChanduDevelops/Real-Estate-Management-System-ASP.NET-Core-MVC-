@@ -1,0 +1,177 @@
+@model IEnumerable<CapstoneEONHousing.Models.Property>
+@{
+    ViewBag.Title = "Manage Properties";
+}
+
+<head>
+    <style>
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .table-container {
+            width: 90%;
+            margin: 20px auto;
+            overflow-x: auto;
+        }
+
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-table th,
+        .property-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .property-table th {
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+        }
+
+        .property-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        table th:last-child {
+            border-top-right-radius: 10px;
+
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .status.active {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .status.deactivated {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn.warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn.success {
+            background-color: #0dbd65;
+            color: white;
+        }
+
+        .btn.danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+<h2 class="page-title">Manage Properties</h2>
+<div class="table-container">
+    <table class="property-table">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Seller</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var property in Model)
+            {
+                <tr>
+                    <td>@property.PropertyName</td>
+                    <td>@property.Seller.UserName</td>
+                    <td>@property.PriceRange</td>
+                    <td>
+                        @if (property.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deactivated</span>
+                        }
+                    </td>
+                    <td class="d-flex align-items-center gap-2">
+                        @if (property.IsActive)
+                        {
+                            <form asp-action="DeactivateProperty" class="d-flex align-items-center gap-2"
+                                  method="post">
+                                <input type="hidden"
+                                       name="propertyId"
+                                       value="@property.PropertyId" />
+                                <input type="text"
+                                       name="reason"
+                                       placeholder="Reason for deactivation"
+                                       required />
+                                <button type="submit"
+                                        class="btn btn-warning">Deactivate</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="ActivateProperty"
+                                  method="post">
+                                <input type="hidden"
+                                       name="propertyId"
+                                       value="@property.PropertyId" />
+                                <button type="submit"
+                                        class="btn btn-success">Activate</button>
+                            </form>
+                        }
+                        <form asp-action="DeleteProperty"
+                              method="post">
+                            <input type="hidden"
+                                   name="propertyId"
+                                   value="@property.PropertyId" />
+                            <button type="submit"
+                                    class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

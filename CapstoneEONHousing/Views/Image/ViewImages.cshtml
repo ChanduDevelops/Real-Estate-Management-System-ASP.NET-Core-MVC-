@@ -1,0 +1,64 @@
+@model IEnumerable<CapstoneEONHousing.Models.Image>
+
+@{
+    ViewBag.Title = "View Image";
+    var property = ViewBag.Property as CapstoneEONHousing.Models.Property;
+}
+<style>
+    .table{
+        margin-top: 20px;
+    }
+    .table th {
+        color: #fff;
+        background-color: #007bff;
+    }
+
+    table th:first-child {
+        border-top-left-radius: 10px;
+    }
+
+    table th:last-child {
+        border-top-right-radius: 10px;
+    }
+</style>
+
+<h2>Images for Property: @property.PropertyName</h2>
+
+<a asp-action="UploadImage"
+   asp-route-propertyId="@property.PropertyId"
+   class="btn btn-primary">Upload Image</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var image in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@image.ImagePath"
+                         alt="Property Image"
+                         width="150"
+                         height="100">
+                </td>
+                <td>
+                    <form asp-action="DeleteImage"
+                          method="post">
+                        <input type="hidden"
+                               name="imageId"
+                               value="@image.ImageId">
+                        <input type="hidden"
+                               name="propertyId"
+                               value="@property.PropertyId">
+                        <button type="submit"
+                                class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

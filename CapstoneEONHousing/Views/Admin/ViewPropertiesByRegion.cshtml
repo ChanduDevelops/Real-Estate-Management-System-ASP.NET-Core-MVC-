@@ -1,0 +1,87 @@
+@model IEnumerable<CapstoneEONHousing.Models.Property>
+@{
+    ViewBag.Title = "View Properties By Region";
+}
+
+<head>
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            background-color: #f8f9fa;
+            margin: 20px;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .table th:last-child {
+            border-top-right-radius: 10px;
+
+        }
+
+        .table td {
+            color: #333;
+        }
+
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+
+<body>
+    <h2>Properties in Selected Region</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Seller Name</th>
+                <th>Price</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var property in Model)
+            {
+                <tr>
+                    <td>@property.PropertyName</td>
+                    <td>@property.Seller.FirstName @property.Seller.LastName</td>
+                    <td>@property.PriceRange</td>
+                    <td>@property.Address</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>

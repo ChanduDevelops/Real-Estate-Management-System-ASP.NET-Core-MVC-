@@ -1,0 +1,135 @@
+@model CapstoneEONHousing.Models.Property
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            color: #fff;
+            background-color: #28a745;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Edit Property</h2>
+
+    <form asp-action="EditProperty"
+          method="post">
+        <input type="hidden"
+               asp-for="PropertyId" />
+
+        <div class="form-group">
+            <label asp-for="PropertyName"></label>
+            <input asp-for="PropertyName"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PropertyType"></label>
+            <select asp-for="PropertyType"
+                    class="form-control"
+                    required>
+                <option value="">-- Select Property Type --</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Independent House">Independent House</option>
+                <option value="Plot">Plot</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PropertyOption"></label>
+            <select asp-for="PropertyOption"
+                    class="form-control"
+                    required>
+                <option value="">-- Select Option --</option>
+                <option value="Sell">Sell</option>
+                <option value="Rent">Rent</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address"></label>
+            <input asp-for="Address"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PriceRange"></label>
+            <input asp-for="PriceRange"
+                   class="form-control"
+                   type="number"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="InitialDeposit"></label>
+            <input asp-for="InitialDeposit"
+                   class="form-control"
+                   type="number" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Landmark"></label>
+            <input asp-for="Landmark"
+                   class="form-control"
+                   required />
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">Save Changes</button>
+    </form>
+</body>

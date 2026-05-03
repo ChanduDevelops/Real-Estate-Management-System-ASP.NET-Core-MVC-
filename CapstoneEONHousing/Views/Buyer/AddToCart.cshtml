@@ -1,0 +1,41 @@
+@model CapstoneEONHousing.Models.Property
+
+<h2>Add Property to Cart</h2>
+
+<p>Are you sure you want to add <strong>@Model.PropertyName</strong> to your cart?</p>
+
+<table class="table">
+    <tr>
+        <th>Property Type:</th>
+        <td>@Model.PropertyType</td>
+    </tr>
+    <tr>
+        <th>Price:</th>
+        <td>@Model.PriceRange</td>
+    </tr>
+    <tr>
+        <th>Address:</th>
+        <td>@Model.Address</td>
+    </tr>
+    <tr>
+        <th>Landmark:</th>
+        <td>@Model.Landmark</td>
+    </tr>
+    <tr>
+        <th>Seller Name:</th>
+        <td>@Model.Seller.FirstName @Model.Seller.LastName</td>
+    </tr>
+</table>
+
+<form asp-action="AddToCart"
+      asp-controller="Buyer"
+      method="post">
+    <input type="hidden"
+           name="propertyId"
+           value="@Model.PropertyId" />
+    <button type="submit"
+            class="btn btn-success">Confirm Add to Cart</button>
+    <a asp-action="ViewProperties"
+       asp-controller="Buyer"
+       class="btn btn-secondary">Cancel</a>
+</form>

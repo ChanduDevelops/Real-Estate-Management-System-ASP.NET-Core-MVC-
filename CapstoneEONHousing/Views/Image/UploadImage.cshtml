@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Upload Image";
+    int propertyId = ViewBag.PropertyId;
+}
+
+<style>
+    .form-group label{
+        margin:5px 0 10px 10px;
+    }
+    .form-group input{
+        max-width:400px;
+    }
+</style>
+
+<h2>Upload Image for Property</h2>
+
+<form asp-action="UploadImage" class="d-flex align-items-end gap-3"
+      method="post"
+      enctype="multipart/form-data">
+    <input type="hidden"
+           name="propertyId"
+           value="@propertyId" />
+
+    <div class="form-group">
+        <label>Select Image</label>
+        <input type="file"
+               name="imageFile"
+               class="form-control"
+               required />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary mt-3">Upload</button>
+</form>

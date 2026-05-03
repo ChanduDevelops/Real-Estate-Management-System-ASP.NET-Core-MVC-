@@ -1,0 +1,159 @@
+@{
+    ViewBag.Title = "Seller Dashboard";
+}
+
+<head>
+    <style>
+        body {
+            font-family: 'Helvetica', sans-serif;
+            background: url('/Images/BgImages/bg_seller.jpg') no-repeat center center fixed;
+            backdrop-filter: blur(3px);
+            background-size: cover;
+        }
+
+        h2 {
+            color: #fff;
+            margin-left: 15px;
+            font-weight: 550;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px auto;
+        }
+
+        .card {
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1 1 calc(33.333% - 20px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 225px;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card p {
+            margin-bottom: 2.2rem;
+        }
+
+        .card .btn {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .card:hover {
+            transform: scale(1.025);
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .card-body {
+            display: block;
+        }
+        .card{
+            margin: 10px;
+        }
+
+        .card .btn {
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .card .btn:hover {
+            background-color: rgba(255, 255, 255, 0.75);
+            color: black;
+        }
+
+        .bg-primary {
+            background: linear-gradient(135deg, #ff6d45 0%, #ffff2a 100%) !important;
+        }
+
+        .bg-warning {
+            background: linear-gradient(135deg, #fa121a 20%, #f857c5 100%) !important;
+        }
+
+        .bg-success {
+            background: linear-gradient(135deg, #00b600 0%, #0077ff 100%) !important;
+        }
+
+        .bg-secondary {
+            background-color: #7d7d7d !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Seller Dashboard</h2>
+
+    <div class="container">
+        <div class="row">
+            <!-- Add New Property -->
+            <div class="col-md-4">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-header">Manage Properties</div>
+                    <div class="card-body">
+                        <h5 class="card-title">Add New Property</h5>
+                        <p class="card-text">List a new property for sale or rent.</p>
+                        <a asp-action="AddProperty"
+                           class="btn btn-light">Add Property</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Verified Properties -->
+            <div class="col-md-4">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-header">Verified Properties</div>
+                    <div class="card-body">
+                        <h5 class="card-title">View Approved Listings</h5>
+                        <p class="card-text">Check properties that have been verified by the Admin.</p>
+                        <a asp-action="ViewVerifiedProperties"
+                           class="btn btn-light">View Properties</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Deactivated Properties -->
+            <div class="col-md-4">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-header">Deactivated Properties</div>
+                    <div class="card-body">
+                        <h5 class="card-title">View Deactivated Listings</h5>
+                        <p class="card-text">See properties that were deactivated by the Admin.</p>
+                        <a asp-action="ViewDeactivatedProperties"
+                           class="btn btn-light">View Properties</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Not Verified Properties -->
+            <div class="col-md-4">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-header">Not Verified Properties</div>
+                    <div class="card-body">
+                        <h5 class="card-title">View Not Approved Listings</h5>
+                        <p class="card-text">Check properties that haven't been verified by the Admin.</p>
+                        <a asp-action="ViewNotVerifiedProperties"
+                           class="btn btn-light">View Properties</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

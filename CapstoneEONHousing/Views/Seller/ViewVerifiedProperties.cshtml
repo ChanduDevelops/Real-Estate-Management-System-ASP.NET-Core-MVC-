@@ -1,0 +1,109 @@
+@model IEnumerable<CapstoneEONHousing.Models.Property>
+<head>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table thead {
+            color: white;
+            text-align: left;
+        }
+
+        table th, table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .table th{
+            color:#fff;
+            background-color: #007bff;
+        }
+
+        table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        table th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<h2>Verified Properties</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Property Name</th>
+            <th>Address</th>
+            <th>Price</th>
+            <th>Images</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model)
+        {
+            <tr>
+                <td>@property.PropertyName</td>
+                <td>@property.Address</td>
+                <td>@property.PriceRange</td>
+                <td><a asp-controller="Image" asp-action="ViewImages" asp-route-propertyId="@property.PropertyId" class="btn btn-info">
+                        View / Upload Images
+                    </a></td>
+                <td>
+                    <a asp-action="EditProperty" asp-route-id="@property.PropertyId" class="btn btn-warning">Edit</a>
+                </td>
+                
+            </tr>
+        }
+    </tbody>
+</table>
+</body>
+

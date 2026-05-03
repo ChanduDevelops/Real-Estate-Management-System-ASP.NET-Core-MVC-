@@ -1,0 +1,81 @@
+@model IEnumerable<CapstoneEONHousing.Models.Property>
+<head>
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            background-color: #f8f9fa;
+            margin: 20px;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th, .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            color: #fff;
+            background-color: #007bff;
+        }
+
+        table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        table th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .table td {
+            color: #333;
+        }
+
+        .table td:last-child {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+<h2>Deactivated Properties</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Property Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Reason for Deactivation</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model)
+        {
+            <tr>
+                <td>@property.PropertyName</td>
+                <td>@property.PropertyType</td>
+                <td>@property.PriceRange</td>
+                <td>@(string.IsNullOrEmpty(property.DeactivationReason) ? "No reason provided" : property.DeactivationReason)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+</body>

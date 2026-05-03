@@ -1,0 +1,203 @@
+@model CapstoneEONHousing.Models.Property
+
+@{
+    ViewData["Title"] = "Add New Property";
+}
+
+<head>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            background: url('/Images/BgImages/bg_image1.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            margin-top: 20px;
+            margin: 20px 30px;
+            padding: 20px 30px;
+            width: 40%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translate(-50%, -5%);
+        }
+
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 10px;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #000;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            background-color: rgba(169, 169, 169, 0.5);
+            border: 1px solid #949494;
+            border-radius: 5px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: white;
+            background-color: #6c757d;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    @if (ViewData.ModelState != null && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+    <form asp-action="AddProperty"
+          method="post">
+        <h2>Add New Property</h2>
+        <div class="form-group">
+            <label asp-for="PropertyName"></label>
+            <input asp-for="PropertyName"
+                   placeholder="Enter PropertyName"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PropertyType"></label>
+            <select asp-for="PropertyType"
+                    class="form-control"
+                    required>
+                <option value="">-- Select Property Type --</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Plot">Plot</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PropertyOption"></label>
+            <select asp-for="PropertyOption"
+                    class="form-control"
+                    required>
+                <option value="">-- Select Option --</option>
+                <option value="Sell">Sell</option>
+                <option value="Rent">Rent</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description"
+                      placeholder="Describe Property"
+                      class="form-control"
+                      rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address"></label>
+            <input asp-for="Address"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PriceRange"></label>
+            <input asp-for="PriceRange"
+                   class="form-control"
+                   type="number"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="InitialDeposit"></label>
+            <input asp-for="InitialDeposit"
+                   class="form-control"
+                   type="number" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Landmark"></label>
+            <input asp-for="Landmark"
+                   class="form-control"
+                   required />
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">Add Property</button>
+        <a asp-action="Index"
+           class="btn btn-secondary">Cancel</a>
+    </form>
+</body>

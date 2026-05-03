@@ -1,0 +1,25 @@
+@{
+    ViewBag.Title = "Upload Image";
+}
+
+<title>@ViewBag</title>
+<h2>Upload Image</h2>
+
+<form asp-action="UploadImage"
+      method="post"
+      enctype="multipart/form-data">
+    <input type="hidden"
+           name="propertyId"
+           value="@ViewBag.PropertyId" />
+
+    <div class="form-group">
+        <label>Select Image:</label>
+        <input type="file"
+               name="imageFile"
+               class="form-control"
+               required />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">Upload</button>
+</form>

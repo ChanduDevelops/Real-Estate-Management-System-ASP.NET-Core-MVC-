@@ -1,0 +1,131 @@
+@{
+    ViewBag.Title = "Login";
+}
+
+<head>
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            height: 100vh;
+            margin: 0;
+            background: url('/Images/BgImages/bg_account.jpg') no-repeat center center fixed;
+            background-size: cover;
+
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+            width: 400px;
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button.btn-success {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        button.btn-success:hover {
+            background-color: #007bff;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-style: italic;
+            text-decoration: underline;
+        }
+
+        .btn-success:active {
+            background-color: #007bff;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+
+<body>
+    <h2>Login</h2>
+    @if(!ViewData.ModelState.IsValid)
+    {
+    <div class="alert alert-danger text-center">
+        @Html.ValidationMessage("error")
+    </div>
+    }
+    <form asp-action="Login"
+          method="post">
+
+        <div class="form-group">
+            <label for="userName">Username</label>
+            <input name="userName"
+                   placeholder="Enter UserName"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input name="password"
+                   placeholder="Enter Password"
+                   type="password"
+                   class="form-control"
+                   required />
+        </div>
+       
+        
+        <button type="submit"
+                class="btn btn-primary w-100">Login</button>
+    </form>
+    <p>Don't have an account? <a asp-action="Register">Register here</a></p>
+</body>

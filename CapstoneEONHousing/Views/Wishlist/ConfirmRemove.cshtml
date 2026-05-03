@@ -1,0 +1,13 @@
+@model CapstoneEONHousing.Models.Wishlist
+
+<title>@ViewBag.Title</title>
+
+<h2>Remove Property from Wishlist</h2>
+
+<p>Are you sure you want to remove <strong>@Model.Property.PropertyName</strong> from your wishlist?</p>
+
+<form asp-action="RemoveFromWishlist" method="post">
+    <input type="hidden" name="wishlistId" value="@Model.WishlistId" />
+    <button type="submit" class="btn btn-danger">Confirm Remove</button>
+    <a asp-action="ViewWishlist" class="btn btn-secondary">Cancel</a>
+</form>

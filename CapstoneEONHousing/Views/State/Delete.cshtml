@@ -1,0 +1,16 @@
+@model CapstoneEONHousing.Models.State
+
+<h2>Delete State</h2>
+
+<p>Are you sure you want to delete this state?</p>
+
+<ul>
+    <li><strong>State ID:</strong> @Model.StateId</li>
+    <li><strong>State Name:</strong> @Model.StateName</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="StateId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

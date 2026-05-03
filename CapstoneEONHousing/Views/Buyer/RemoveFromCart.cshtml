@@ -1,0 +1,35 @@
+@model CapstoneEONHousing.Models.Cart
+
+<h2>Remove Property from Cart</h2>
+
+<p>Are you sure you want to remove <strong>@Model.Property.PropertyName</strong> from your cart?</p>
+
+<table class="table">
+    <tr>
+        <th>Property Type:</th>
+        <td>@Model.Property.PropertyType</td>
+    </tr>
+    <tr>
+        <th>Price:</th>
+        <td>@Model.Property.PriceRange</td>
+    </tr>
+    <tr>
+        <th>Address:</th>
+        <td>@Model.Property.Address</td>
+    </tr>
+    <tr>
+        <th>Landmark:</th>
+        <td>@Model.Property.Landmark</td>
+    </tr>
+    <tr>
+        <th>Seller Name:</th>
+        <td>@Model.Property.Seller.FirstName @Model.Property.Seller.LastName</td>
+    </tr>
+</table>
+
+<form asp-action="RemoveFromCart" asp-controller="Buyer" method="post">
+    <input type="hidden" name="cartId" value="@Model.CartId" />
+    <button type="submit" class="btn btn-danger">Confirm Remove</button>
+    <a asp-action="ViewCart" class="btn btn-secondary">Cancel</a>
+</form>
+

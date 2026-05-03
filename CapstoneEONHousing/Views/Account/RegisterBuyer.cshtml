@@ -1,0 +1,156 @@
+@model CapstoneEONHousing.Models.Buyer
+@{
+    ViewBag.Title = "Register Buyer";
+}
+
+<head>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            background: url('/Images/BgImages/bg_account.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            margin-top: 20px;
+            margin: 20px 30px;
+            padding: 20px 30px;
+            width: 40%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translate(-50%, -5%);
+        }
+
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 10px;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .p-4 {
+            padding: 1.5rem;
+        }
+
+        .border {
+            border: 1px solid #ddd;
+        }
+
+        .rounded {
+            border-radius: 8px;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .shadow-lg {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            width: 60%;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+
+<body>
+
+    <form asp-action="RegisterBuyer"
+          method="post">
+        
+        <h2>Buyer Registration</h2>
+
+        <input type="hidden"
+               asp-for="UserName" />
+
+        <div class="form-group">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" placeholder="Enter FirstName"
+                   class="form-control"
+                   required
+                   pattern="[a-zA-Z]+"
+                   />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" placeholder="Enter LastName"
+                   class="form-control"
+                   pattern="[a-zA-Z]+" />
+        </div>
+
+
+        <div class="form-group">
+            <label asp-for="DateOfBirth"></label>
+            <input asp-for="DateOfBirth"
+                   type="date"
+                   value="2000-02-02"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PhoneNo"></label>
+            <input asp-for="PhoneNo" placeholder="Enter PhoneNumber"
+                   class="form-control"
+                   type="number"
+                   minlength="10"
+                   required />
+        </div>
+        <div class="form-group">
+            <label asp-for="EmailId"></label>
+            <input asp-for="EmailId" placeholder="example@mail.com"
+                   type="email"
+                   class="form-control"
+                   required />
+       
+         <div class="form-group m-2 text-center">
+        <button type="submit"
+                class="btn btn-primary">Register Buyer</button>
+         </div>
+            <div class="form-group text-center">Alerady have an account? <a asp-action="Login">Login</a>  </div>
+        </div>
+    </form>
+</body>

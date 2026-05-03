@@ -1,0 +1,147 @@
+@model IEnumerable<CapstoneEONHousing.Models.Wishlist>
+@{
+    ViewBag.Title = "WishList";
+}
+
+<head>
+    <style>
+        .wishlist-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: grey;
+        }
+
+        .wishlist-table {
+            width: 100%;
+            border: none;
+            background-color: #fff;
+        }
+
+        .wishlist-table th,
+        .wishlist-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .wishlist-table th {
+            background-color: rgba(17, 119, 170, 0.133);
+            color: black;
+            font-weight: bold;
+        }
+
+        .wishlist-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .wishlist-table tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .wishlist-table th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .wishlist-table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .wishlist-table th:last-child {
+            border-top-right-radius: 10px;
+            text-align: center;
+        }
+
+        .btn {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-info:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+    <title>@ViewBag.Title</title>
+</head>
+<h2 class="wishlist-title">My Wishlist</h2>
+
+@if (!Model.Any())
+{
+    <p class="alert alert-info">No properties in your wishlist.</p>
+}
+else
+{
+    <table class="table wishlist-table">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Owner</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var wishlistItem in Model)
+            {
+                <tr>
+                    <td>@wishlistItem.Property.PropertyName</td>
+                    <td>@wishlistItem.Property.PropertyType</td>
+                    <td>@wishlistItem.Property.PriceRange</td>
+                    <td>@wishlistItem.Property.Seller.FirstName @wishlistItem.Property.Seller.LastName</td>
+                    <td>
+                        <a asp-action="ViewPropertyDetails"
+                           asp-controller="Buyer"
+                           asp-route-propertyId="@wishlistItem.Property.PropertyId"
+                           class="btn btn-info text-white">View</a>
+                        <form asp-action="RemoveFromWishlist"
+                              method="post"
+                              class="d-inline">
+                            <input type="hidden"
+                                   name="wishlistId"
+                                   value="@wishlistItem.WishlistId" />
+                            <button type="submit"
+                                    class="btn btn-danger mx-3">Remove</button>
+                        </form>
+                        <form asp-action="AddToCart"
+                              asp-controller="Buyer"
+                              method="post"
+                              class="d-inline">
+                            <input type="hidden"
+                                   name="propertyId"
+                                   value="@wishlistItem.Property.PropertyId" />
+                            <button type="submit"
+                                    class="btn btn-success">Move to Cart</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script type="text/javascript">
+        @if (TempData["SuccessMessage"] != null)
+            {
+                <text>
+                    alert('@TempData["SuccessMessage"]');
+                </text>
+        }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <text>
+                    alert('@TempData["ErrorMessage"]');
+                </text>
+        }
+    </script>
+}

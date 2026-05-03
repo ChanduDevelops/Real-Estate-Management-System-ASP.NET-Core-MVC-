@@ -1,0 +1,53 @@
+@model IEnumerable<CapstoneEONHousing.Models.State>
+@{
+    ViewBag.Title = "States List";
+}
+
+<style>
+    .table{
+        margin-top:20px;
+    }
+    .table th {
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+    }
+
+    .table th:first-child {
+        border-top-left-radius: 10px;
+    }
+
+    .table th:last-child {
+        border-top-right-radius: 10px;
+    }
+    .table th, .table tr{
+        width:50%;
+    }
+</style>
+<title>@ViewBag.Title</title>
+
+<h2>States List</h2>
+<a asp-action="Add" class="btn btn-primary">Add State</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>State ID</th>
+            <th>State Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var state in Model)
+        {
+            <tr>
+                <td>@state.StateId</td>
+                <td>@state.StateName</td>
+                <td class="d-flex align-items-center gap-3">
+                    <a asp-action="Edit" asp-route-id="@state.StateId" class="btn btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@state.StateId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

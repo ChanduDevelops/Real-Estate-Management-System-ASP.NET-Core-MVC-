@@ -1,0 +1,68 @@
+@model CapstoneEONHousing.Models.City
+
+@{
+    ViewBag.Title = "Edit City";
+}
+
+<style>
+    body {
+        background-color: #dddddd;
+    }
+
+    button,
+    a {
+        margin-top: 10px;
+    }
+
+    button {
+        margin-right: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-group label {
+        margin: 0 0 5px 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+        max-width: 500px;
+        border: 2px solid rgba(0, 123, 255, .5);
+    }
+</style>
+
+<title>@ViewBag.Title</title>
+
+<h2>Edit City</h2>
+
+<form asp-action="Edit"
+      method="post">
+    <input type="hidden"
+           asp-for="CityId" />
+
+    <div class="form-group">
+        <label asp-for="CityName"></label>
+        <input asp-for="CityName"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="form-group">
+        <label>Select State</label>
+        <select asp-for="StateId"
+                class="form-control">
+            @foreach (var state in ViewBag.States)
+            {
+                <option value="@state.StateId"
+                        selected="@(state.StateId == Model.StateId)">@state.StateName</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index"
+       class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,154 @@
+@model CapstoneEONHousing.Models.Property
+
+@{
+    ViewBag.Title = "View Property Details";
+}
+
+<head>
+    <style>
+        .property-title {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        h2{
+            text-decoration: underline;
+        }
+
+        .property-container {
+            width: 70%;
+            margin: auto;
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, .3);
+        }
+
+        .property-table {
+            width: 100%;
+
+            margin-bottom: 20px;
+        }
+
+        .property-table th,
+        .property-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .property-table th {
+
+            color: black;
+        }
+
+        .property-table td {
+            background-color: #fff;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .btn-success {
+            background-color: #007bff;
+            color: black;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+    <h2 class="property-title">Property Details</h2>
+    <div class="property-container">
+        <table class="property-table">
+            <tr>
+                <th>Property Name:</th>
+                <td>@Model.PropertyName</td>
+            </tr>
+            <tr>
+                <th>Type:</th>
+                <td>@Model.PropertyType</td>
+            </tr>
+            <tr>
+                <th>Price:</th>
+                <td>@Model.PriceRange</td>
+            </tr>
+            <tr>
+                <th>Address:</th>
+                <td>@Model.Address</td>
+            </tr>
+            <tr>
+                <th>Landmark:</th>
+                <td>@Model.Landmark</td>
+            </tr>
+            <tr>
+                <th>Description:</th>
+                <td>@Model.Description</td>
+            </tr>
+            <tr>
+                <th>Seller Name:</th>
+                <td>@Model.Seller.FirstName @Model.Seller.LastName</td>
+            </tr>
+            <tr>
+                <th>Contact Email:</th>
+                <td>@Model.Seller.EmailId</td>
+            </tr>
+            <tr>
+                <th>Contact Phone:</th>
+                <td>@Model.Seller.PhoneNo</td>
+            </tr>
+        </table>
+        <div class="button-group">
+            <form asp-controller="Buyer"
+                  asp-action="AddToCart"
+                  method="post">
+                <input type="hidden"
+                       name="propertyId"
+                       value="@Model.PropertyId" />
+                <button type="submit"
+                        class="btn btn-success">Add to Cart</button>
+            </form>
+
+            <form asp-action="AddToWishlist"
+                  asp-controller="Wishlist"
+                  method="post">
+                <input type="hidden"
+                       name="propertyId"
+                       value="@Model.PropertyId" />
+                <button type="submit"
+                        class="btn btn-warning">Add to Wishlist</button>
+            </form>
+
+            <a asp-action="ViewProperties"
+               asp-controller="Buyer"
+               class="btn btn-secondary">Back to Properties</a>
+        </div>
+    </div>
+</body>
